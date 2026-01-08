@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Level 3 - Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand">
+          <strong>Level 3</strong>
+          <small>Login + SQLite CRUD</small>
+        </div>
+        <nav class="nav">
+          <a class="pill" href="/">Level 1</a>
+          <a class="pill" href="/level2/contact">Level 2</a>
+          <a class="pill" href="/level3/dashboard">Level 3</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="grid two">
+        <section class="card">
+          <h1 class="h1">Dashboard (Level 3)</h1>
+
+          <p class="muted"><em>Reused from Level 1:</em> {{ home_message }}</p>
+          <p class="muted"><em>Reused from Level 2:</em> {{ sample_confirmation }}</p>
+
+          <div class="actions">
+            <a class="btn" href="/level3/notes">Notes API (GET)</a>
+            <a class="btn secondary" href="/level3/logout">Logout</a>
+          </div>
+        </section>
+
+        <aside class="card">
+          <span class="badge">CRUD endpoints</span>
+          <p class="muted" style="margin-top: 10px;">
+            Use JSON endpoints under <code>/level3/notes</code> (POST/GET/PUT/DELETE).
+          </p>
+          <p class="muted">
+            Tip: hit <code>/level3/login</code> first to authenticate.
+          </p>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

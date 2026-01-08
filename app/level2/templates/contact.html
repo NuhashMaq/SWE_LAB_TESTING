@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Level 2 - Contact</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand">
+          <strong>Level 2</strong>
+          <small>Forms + backend validation</small>
+        </div>
+        <nav class="nav">
+          <a class="pill" href="/">Level 1</a>
+          <a class="pill" href="/level2/contact">Level 2</a>
+          <a class="pill" href="/level3/dashboard">Level 3</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="grid two">
+        <section class="card">
+          <h1 class="h1">Contact (Level 2)</h1>
+          <p class="muted"><em>Reused from Level 1:</em> {{ home_message }}</p>
+
+          {% if confirmation %}
+            <div class="notice" id="confirmation">{{ confirmation }}</div>
+          {% endif %}
+
+          <form method="post">
+            {{ form.hidden_tag() }}
+
+            <div style="margin-top: 12px;">
+              <label>Name</label>
+              {{ form.name() }}
+              {% for e in form.name.errors %}<div class="error">{{ e }}</div>{% endfor %}
+            </div>
+
+            <div style="margin-top: 12px;">
+              <label>Email</label>
+              {{ form.email() }}
+              {% for e in form.email.errors %}<div class="error">{{ e }}</div>{% endfor %}
+            </div>
+
+            <div style="margin-top: 12px;">
+              <label>Message</label>
+              {{ form.message() }}
+              {% for e in form.message.errors %}<div class="error">{{ e }}</div>{% endfor %}
+            </div>
+
+            <div class="actions">
+              <button class="btn" type="submit">Send</button>
+              <a class="btn secondary" href="/">Back to home</a>
+            </div>
+          </form>
+        </section>
+
+        <aside class="card">
+          <span class="badge">Testing hint</span>
+          <p class="muted" style="margin-top: 10px;">
+            Try submitting invalid values to see server-side validation errors,
+            then submit a valid message to see the confirmation.
+          </p>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

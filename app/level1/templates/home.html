@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Level 1 - Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand">
+          <strong>Incremental Multi‑Level Website Testing</strong>
+          <small>Flask + Pytest lab</small>
+        </div>
+        <nav class="nav">
+          <a class="pill" href="/">Level 1</a>
+          <a class="pill" href="/level2/contact">Level 2</a>
+          <a class="pill" href="/level3/dashboard">Level 3</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="card">
+        <h1 class="h1">{{ message }}</h1>
+        <p class="muted">
+          Start small, test often, and level up.
+        </p>
+        <div class="actions">
+          <a class="btn" href="/level2/contact">Go to Level 2 Contact</a>
+          <a class="btn secondary" href="/level3/login">Login (Level 3)</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
